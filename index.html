@@ -1,0 +1,92 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style> 
+        h1 {
+            color: blue;
+        }
+        h2 {
+            color: green;
+        }
+    </style>
+    <p id="demo"></p>
+    <p id="demo3"></p>
+    <h1 id="demo1">Hello </h1>
+     <h2 id ="demo2">Welcome to My Website</h2>
+    <p>this is technology section</p>
+    <button type="button" onclick="add ()">SUM</button>
+    <h1>Validation form</h1>
+    <fieldset>
+        <form id="loginform"onsubmit="Validation(event)">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required></br>
+            <lable>
+                enter your age
+            </lable>
+            <input type="number" id="age" name="age" max="25" min="10"  required><br><br>
+            
+            
+
+            <input type="submit" value="Login">
+        </form>
+    </fieldset>
+    <script>
+        var text = document.getElementById("demo").innerHTML;
+        document.write("<br/" + text);
+        alert(" the data from h2 is" + text);
+        function add() {
+            var a = 11;
+            var b = 25;
+            document.getElementById("demo2").innerHTML = a + b;
+        }
+        function Validation(event) {
+            event.preventDefault();
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var age = document.getElementById("age").value;
+            if (username.length < 5) {
+                alert("Username must be at least 5 characters long.");
+                return false;
+            }
+            if (password.length < 8) {
+                alert("Password must be at least 4 characters long.");
+                return false;
+            }
+            if (age < 10 || age > 25) {
+                alert("Age must be between 10 and 25.");
+                return false;
+            }
+            alert("Form submitted successfully!");
+            return true;
+        }
+        var cars = ["honda", "civic", "BMW", "black"]
+       
+            document.write(cars[0])
+            document.write(cars[3])
+            var fruits = ["apple", "banana", "peach", "pineapple"]
+            document.getElementById("demo").innerHTML = fruits.join("&")
+            document.getElementById("demo1").innerHTML = fruits.pop()
+            document.write("<br/>" + fruits)
+            
+
+            function add(a, b) {
+                return a + b
+            }
+            function average(a, b) {
+                return add(a , b) / 2
+            }
+            document.getElementById("demo3").innerHTML = average(2, 3)
+            document.write("<br/>" + average(2,3))
+            
+                
+            </script>
+
+    </script>
+</body>
+</html>
